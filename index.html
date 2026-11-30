@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Deadline Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page heading -->
+  <header>
+    <h1>Assignment Deadline Planner</h1>
+    
+  </header>
+
+  <!-- Function 3: Next assignment timeline (top of the page) -->
+  <section id="timeline">
+    <p class="timeline-label">Next deadline</p>
+    <h2 id="next-title">No upcoming assignments</h2>
+    <p id="next-course"></p>
+    <div id="countdown">
+      <div class="time-box"><span id="days">0</span> days</div>
+      <div class="time-box"><span id="hours">0</span> hours</div>
+      <div class="time-box"><span id="minutes">0</span> minutes</div>
+      <div class="time-box"><span id="seconds">0</span> seconds</div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- Function 1: Input form (left side) -->
+    <section id="form-section">
+      <h2>Add Assignment</h2>
+
+      <form id="assignment-form">
+        <label for="course-code">Course Code</label>
+        <input type="text" id="course-code" placeholder="e.g. CSE101" required>
+
+        <label for="course-name">Course Name</label>
+        <input type="text" id="course-name" placeholder="e.g. Programming in C" required>
+
+        <label for="title">Assignment Title</label>
+        <input type="text" id="title" placeholder="e.g. Assignment 1 - Loops" required>
+
+        <label for="due-date">Submission Date and Time</label>
+        <input type="datetime-local" id="due-date" required>
+
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <label for="details">Additional Details (optional)</label>
+        <textarea id="details" rows="3" placeholder="e.g. Submit PDF on UMS"></textarea>
+
+        <p id="error-message"></p>
+
+        <button type="submit">Add Assignment</button>
+      </form>
+    </section>
+
+    <!-- Function 2: Sorted list of assignments (right side) -->
+    <section id="list-section">
+      <h2>Your Assignments</h2>
+      <p class="hint">Sorted by the nearest deadline first.</p>
+      <div id="assignment-list"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
